@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Resume Generator</title>
+
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #222;
+  }
+
+  form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+
+  details {
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 10px;
+    background: #eee;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .form-content {
+    padding: 10px 15px;
+  }
+
+  label {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    margin-top: 3px;
+  }
+
+  button {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background: #000;
+  }
+
+  #resume {
+    display: none;
+    background: white;
+    padding: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+  }
+
+  #resume h2 {
+    border-bottom: 1px solid #aaa;
+    margin-top: 25px;
+    color: #111;
+  }
+
+  .resume-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .resume-header img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #aaa;
+  }
+
+  .resume-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #resume, #resume * {
+      visibility: visible;
+    }
+    #resume {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border: none;
+      box-shadow: none;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+
+<body>
+<h1>Resume Generator</h1>
+
+<form id="resumeForm">
+  <!-- BASIC DETAILS -->
+  <details open>
+    <summary>Basic Details</summary>
+    <div class="form-content">
+      <label>Full Name:</label>
+      <input type="text" id="name">
+      <label>Date of Birth:</label>
+      <input type="date" id="dob">
+      <label>Gender:</label>
+      <select id="gender">
+        <option value="">-- Select --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <label>LinkedIn Profile URL:</label>
+      <input type="url" id="linkedin" placeholder="https://www.linkedin.com/in/username">
+      <label>GitHub Profile URL:</label>
+      <input type="url" id="github" placeholder="https://github.com/username">
+      <label>Profile Photo:</label>
+      <input type="file" id="photo" accept="image/*">
+    </div>
+  </details>
+
+  <!-- CONTACT DETAILS -->
+  <details open>
+    <summary>Contact Details</summary>
+    <div class="form-content">
+      <label>Email:</label>
+      <input type="email" id="email">
+      <label>Phone:</label>
+      <input type="text" id="phone">
+      <label>Address:</label>
+      <textarea id="address"></textarea>
+    </div>
+  </details>
+
+  <!-- EDUCATION -->
+  <details>
+    <summary>Education</summary>
+    <div class="form-content" id="education-section">
+      <div class="edu-entry">
+        <label>Degree/Course:</label>
+        <input type="text" class="degree">
+        <label>Institution:</label>
+        <input type="text" class="institute">
+        <label>Year:</label>
+        <input type="text" class="year">
+        <label>Grade/Percentage:</label>
+        <input type="text" class="grade">
+      </div>
+      <button type="button" onclick="addEducation()">Add More</button>
+    </div>
+  </details>
+
+  <!-- FAMILY DETAILS -->
+  <details>
+    <summary>Family Details</summary>
+    <div class="form-content">
+      <label>Father's Name:</label>
+      <input type="text" id="father">
+      <label>Mother's Name:</label>
+      <input type="text" id="mother">
+      <label>Number of Siblings:</label>
+      <input type="number" id="siblings">
+    </div>
+  </details>
+
+  <!-- EXPERIENCE -->
+  <details>
+    <summary>Professional Experience</summary>
+    <div class="form-content" id="experience-section">
+      <div class="exp-entry">
+        <label>Company:</label>
+        <input type="text" class="company">
+        <label>Role:</label>
+        <input type="text" class="role">
+        <label>Duration:</label>
+        <input type="text" class="duration">
+        <label>Description:</label>
+        <textarea class="desc"></textarea>
+      </div>
+      <button type="button" onclick="addExperience()">Add More</button>
+    </div>
+  </details>
+
+  <!-- INTERNSHIP -->
+  <details>
+    <summary>Internship</summary>
+    <div class="form-content" id="intern-section">
+      <div class="intern-entry">
+        <label>Company:</label>
+        <input type="text" class="intern-company">
+        <label>Role:</label>
+        <input type="text" class="intern-role">
+        <label>Duration:</label>
+        <input type="text" class="intern-duration">
+        <label>Description:</label>
+        <textarea class="intern-desc"></textarea>
+      </div>
+      <button type="button" onclick="addIntern()">Add More</button>
+    </div>
+  </details>
+
+  <!-- PROJECT -->
+  <details>
+    <summary>Project</summary>
+    <div class="form-content" id="project-section">
+      <div class="proj-entry">
+        <label>Title:</label>
+        <input type="text" class="proj-title">
+        <label>Description:</label>
+        <textarea class="proj-desc"></textarea>
+      </div>
+      <button type="button" onclick="addProject()">Add More</button>
+    </div>
+  </details>
+
+  <!-- RESEARCH -->
+  <details>
+    <summary>Research Paper</summary>
+    <div class="form-content" id="research-section">
+      <div class="res-entry">
+        <label>Title:</label>
+        <input type="text" class="res-title">
+        <label>Publication:</label>
+        <input type="text" class="res-pub">
+        <label>Year:</label>
+        <input type="text" class="res-year">
+      </div>
+      <button type="button" onclick="addResearch()">Add More</button>
+    </div>
+  </details>
+
+  <!-- WEBINAR -->
+  <details>
+    <summary>Webinar</summary>
+    <div class="form-content" id="webinar-section">
+      <div class="web-entry">
+        <label>Topic:</label>
+        <input type="text" class="web-topic">
+        <label>Organizer:</label>
+        <input type="text" class="web-org">
+        <label>Date:</label>
+        <input type="text" class="web-date">
+      </div>
+      <button type="button" onclick="addWebinar()">Add More</button>
+    </div>
+  </details>
+
+  <!-- CERTIFICATION -->
+  <details>
+    <summary>Certification</summary>
+    <div class="form-content" id="cert-section">
+      <div class="cert-entry">
+        <label>Title:</label>
+        <input type="text" class="cert-title">
+        <label>Issued By:</label>
+        <input type="text" class="cert-issuer">
+        <label>Year:</label>
+        <input type="text" class="cert-year">
+      </div>
+      <button type="button" onclick="addCert()">Add More</button>
+    </div>
+  </details>
+
+  <!-- OTHER DETAILS -->
+  <details>
+    <summary>Other Details</summary>
+    <div class="form-content">
+      <label>Hobbies / Interests:</label>
+      <textarea id="others"></textarea>
+    </div>
+  </details>
+
+  <!-- REFERENCE -->
+  <details>
+    <summary>Reference</summary>
+    <div class="form-content">
+      <label>Reference Name:</label>
+      <input type="text" id="refname">
+      <label>Reference Contact:</label>
+      <input type="text" id="refcontact">
+    </div>
+  </details>
+
+  <!-- SKILLS -->
+  <details>
+    <summary>Skills</summary>
+    <div class="form-content">
+      <label>List your skills (comma separated):</label>
+      <textarea id="skills"></textarea>
+    </div>
+  </details>
+
+  <div style="text-align:center;">
+    <button type="button" onclick="generateResume()">Generate Resume</button>
+  </div>
+</form>
+
+<div id="resume"></div>
+
+<script>
+function addEducation(){let d=document.createElement("div");d.classList.add("edu-entry");d.innerHTML=`<label>Degree/Course:</label><input type="text" class="degree"><label>Institution:</label><input type="text" class="institute"><label>Year:</label><input type="text" class="year"><label>Grade/Percentage:</label><input type="text" class="grade">`;document.getElementById("education-section").insertBefore(d,document.querySelector("#education-section button"));}
+function addExperience(){let d=document.createElement("div");d.classList.add("exp-entry");d.innerHTML=`<label>Company:</label><input type="text" class="company"><label>Role:</label><input type="text" class="role"><label>Duration:</label><input type="text" class="duration"><label>Description:</label><textarea class="desc"></textarea>`;document.getElementById("experience-section").insertBefore(d,document.querySelector("#experience-section button"));}
+function addIntern(){let d=document.createElement("div");d.classList.add("intern-entry");d.innerHTML=`<label>Company:</label><input type="text" class="intern-company"><label>Role:</label><input type="text" class="intern-role"><label>Duration:</label><input type="text" class="intern-duration"><label>Description:</label><textarea class="intern-desc"></textarea>`;document.getElementById("intern-section").insertBefore(d,document.querySelector("#intern-section button"));}
+function addProject(){let d=document.createElement("div");d.classList.add("proj-entry");d.innerHTML=`<label>Title:</label><input type="text" class="proj-title"><label>Description:</label><textarea class="proj-desc"></textarea>`;document.getElementById("project-section").insertBefore(d,document.querySelector("#project-section button"));}
+function addResearch(){let d=document.createElement("div");d.classList.add("res-entry");d.innerHTML=`<label>Title:</label><input type="text" class="res-title"><label>Publication:</label><input type="text" class="res-pub"><label>Year:</label><input type="text" class="res-year">`;document.getElementById("research-section").insertBefore(d,document.querySelector("#research-section button"));}
+function addWebinar(){let d=document.createElement("div");d.classList.add("web-entry");d.innerHTML=`<label>Topic:</label><input type="text" class="web-topic"><label>Organizer:</label><input type="text" class="web-org"><label>Date:</label><input type="text" class="web-date">`;document.getElementById("webinar-section").insertBefore(d,document.querySelector("#webinar-section button"));}
+function addCert(){let d=document.createElement("div");d.classList.add("cert-entry");d.innerHTML=`<label>Title:</label><input type="text" class="cert-title"><label>Issued By:</label><input type="text" class="cert-issuer"><label>Year:</label><input type="text" class="cert-year">`;document.getElementById("cert-section").insertBefore(d,document.querySelector("#cert-section button"));}
+
+function generateResume(){
+  let name=document.getElementById("name").value.trim();
+  let email=document.getElementById("email").value.trim();
+  let phone=document.getElementById("phone").value.trim();
+  let linkedin=document.getElementById("linkedin").value.trim();
+  let github=document.getElementById("github").value.trim();
+  if(!name){alert("Please enter your name at least!");return;}
+
+  const resume=document.getElementById("resume");
+  resume.innerHTML="";
+
+  const header=document.createElement("div");
+  header.className="resume-header";
+  const photoInput=document.getElementById("photo").files[0];
+  if(photoInput){
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(photoInput);
+    header.appendChild(img);
+  }
+  const titleBlock=document.createElement("div");
+  let linksHTML="";
+  if(linkedin) linksHTML+=`<p><a href="${linkedin}" target="_blank">LinkedIn</a></p>`;
+  if(github) linksHTML+=`<p><a href="${github}" target="_blank">GitHub</a></p>`;
+  titleBlock.innerHTML=`<h1>${name}</h1>${email?`<p>${email}</p>`:""}${phone?`<p>${phone}</p>`:""}${linksHTML}`;
+  header.appendChild(titleBlock);
+  resume.appendChild(header);
+
+  const makeSection=(title,items)=>{if(!items||items.length===0)return;const s=document.createElement("div");s.innerHTML=`<h2>${title}</h2>`;const ul=document.createElement("ul");items.forEach(i=>{if(i.trim()){const li=document.createElement("li");li.textContent=i;ul.appendChild(li);}});if(ul.children.length)s.appendChild(ul);resume.appendChild(s);};
+
+  let educations=[];document.querySelectorAll(".edu-entry").forEach(div=>{let d=div.querySelector(".degree").value,i=div.querySelector(".institute").value,y=div.querySelector(".year").value,g=div.querySelector(".grade").value;let s=[d,i,y,g].filter(Boolean).join(" - ");if(s)educations.push(s);});makeSection("Education",educations);
+
+  let family=[];let f=document.getElementById("father").value,m=document.getElementById("mother").value,sib=document.getElementById("siblings").value;if(f)family.push("Father: "+f);if(m)family.push("Mother: "+m);if(sib)family.push("Siblings: "+sib);makeSection("Family Details",family);
+
+  let exp=[];document.querySelectorAll(".exp-entry").forEach(d=>{let c=d.querySelector(".company").value,r=d.querySelector(".role").value,du=d.querySelector(".duration").value,de=d.querySelector(".desc").value;let s=[c,r,du,de].filter(Boolean).join(" - ");if(s)exp.push(s);});makeSection("Professional Experience",exp);
+
+  let intern=[];document.querySelectorAll(".intern-entry").forEach(d=>{let c=d.querySelector(".intern-company").value,r=d.querySelector(".intern-role").value,du=d.querySelector(".intern-duration").value,de=d.querySelector(".intern-desc").value;let s=[c,r,du,de].filter(Boolean).join(" - ");if(s)intern.push(s);});makeSection("Internship",intern);
+
+  let proj=[];document.querySelectorAll(".proj-entry").forEach(d=>{let t=d.querySelector(".proj-title").value,de=d.querySelector(".proj-desc").value;let s=[t,de].filter(Boolean).join(" - ");if(s)proj.push(s);});makeSection("Projects",proj);
+
+  let res=[];document.querySelectorAll(".res-entry").forEach(d=>{let t=d.querySelector(".res-title").value,p=d.querySelector(".res-pub").value,y=d.querySelector(".res-year").value;let s=[t,p,y].filter(Boolean).join(" - ");if(s)res.push(s);});makeSection("Research Papers",res);
+
+  let web=[];document.querySelectorAll(".web-entry").forEach(d=>{let t=d.querySelector(".web-topic").value,o=d.querySelector(".web-org").value,da=d.querySelector(".web-date").value;let s=[t,o,da].filter(Boolean).join(" - ");if(s)web.push(s);});makeSection("Webinars",web);
+
+  let cert=[];document.querySelectorAll(".cert-entry").forEach(d=>{let t=d.querySelector(".cert-title").value,i=d.querySelector(".cert-issuer").value,y=d.querySelector(".cert-year").value;let s=[t,i,y].filter(Boolean).join(" - ");if(s)cert.push(s);});makeSection("Certifications",cert);
+
+  let others=document.getElementById("others").value.trim();if(others)makeSection("Other Details",[others]);
+
+  let ref=[];let rn=document.getElementById("refname").value,rc=document.getElementById("refcontact").value;if(rn||rc)ref.push([rn,rc].filter(Boolean).join(" - "));makeSection("Reference",ref);
+
+  let skills=document.getElementById("skills").value.trim();if(skills)makeSection("Skills",skills.split(",").map(s=>s.trim()).filter(Boolean));
+
+  document.getElementById("resumeForm").style.display="none";
+  resume.style.display="block";
+
+  const printBtn=document.createElement("button");
+  printBtn.textContent="Print Resume";
+  printBtn.onclick=()=>window.print();
+  resume.appendChild(printBtn);
+}
+</script>
+</body>
+</html>
